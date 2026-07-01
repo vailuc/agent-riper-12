@@ -63,6 +63,16 @@ Prefer the standard library and what the project already has. Adding a new third
 
 ---
 
+## Acknowledgments
+
+This workflow is a personal adaptation by **Jacek Sobieski**.
+
+It is inspired by the observations Andrej Karpathy shared around the CLAUDE.md / 10-rule ideas, and by the earlier RIPER-5 and RIPER-10 structured workflows that established the original phase-based approach. It is not an official Karpathy document.
+
+---
+
 ## License
 
 MIT. See [`LICENSE`](LICENSE).
+
+Copyright (c) 2026 Jacek Sobieski.
