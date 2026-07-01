@@ -67,7 +67,9 @@ Prefer the standard library and what the project already has. Adding a new third
 
 This workflow is a personal adaptation by **Jacek Sobieski**.
 
-It is inspired by the observations Andrej Karpathy shared around the CLAUDE.md / 10-rule ideas, and by the earlier RIPER-5 and RIPER-10 structured workflows that established the original phase-based approach. It is not an official Karpathy document.
+It is inspired by the observations Andrej Karpathy shared around the CLAUDE.md / 10-rule ideas — the community distillation lives at [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) — and by the earlier RIPER-5 structured workflow — see [claude-code-riper-5](https://github.com/tony/claude-code-riper-5).
+
+Note: these links are to community adaptations, not official Karpathy publications.
 
 ---
 
