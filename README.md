@@ -57,7 +57,7 @@ Prefer the standard library and what the project already has. Adding a new third
 
 ### 7. Exploration is not engineering — RIPER-E
 
-Half the damage agents do isn't in the building, it's in the *measuring*: re-running experiments whose verdicts are already filed, post-hoc storytelling instead of prediction, negative results silently dropped. RIPER-E is the lightweight companion protocol for discovery work — AIM, BANK CHECK, PREDICT, PROBE, VERDICT, BANK — where the artifact is knowledge rather than code. Six months of living with it: the single most valuable habit is **excavation before experiment** — a new experiment must cite what changed since the prior verdict or it doesn't launch.
+Half the damage agents do isn't in the building, it's in the *measuring*: re-running experiments whose verdicts are already filed, post-hoc storytelling instead of prediction, negative results silently dropped. RIPER-E is the lightweight companion protocol for discovery work — AIM, BANK CHECK, PREDICT, PROBE, VERDICT, BANK — where the artifact is knowledge rather than code. Six months of living with it: the single most valuable habit is **excavation before experiment** — a new experiment must cite what changed since the prior verdict or it doesn't launch. RIPER-E ships with the concrete memory-file convention (`DEAD_PATHS.md`, `IDEAS.md`, `PROGRESS.md`) and the standing instructions that teach your agent to maintain them — the memory lives outside the agent, because agents are persuasive and memoryless.
 
 ---
 

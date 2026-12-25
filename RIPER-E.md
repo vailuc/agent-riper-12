@@ -27,10 +27,10 @@ If the aim can't be phrased as a question, it's engineering — use RIPER-12.
 
 ## E1 — BANK CHECK (excavation before experiment)
 
-Before proposing anything: search the project's memory — the dead-paths
-ledger, the ideas inbox, recent session notes, whatever your project uses
-as its long-term memory. If it's been tried, cite the measured result —
-"tried, measured X" — never re-derive or re-reject from memory.
+Before proposing anything: search the project's memory files (see
+**The memory files** below — the protocol expects them to exist). If it's
+been tried, cite the measured result — "tried, measured X" — never
+re-derive or re-reject from memory.
 
 A new experiment must cite what changed since the prior verdict (new
 substrate, new capacity, new supervision) or it doesn't launch. Re-proving
@@ -79,10 +79,102 @@ yet discriminated from mains hum." Abstain > assert.
 2. **doctrine-delta** → did this change the *frame*? A new instrument
    class, a new failure mode, a new question shape — that goes in the
    project docs, not just the commit.
-3. **ledger** → path → commits → verdict line in the running plan doc,
-   so parallel exploration stays attributable.
+3. **ledger** → path → commits → verdict line in the memory files, so
+   parallel exploration stays attributable.
 
 Parked ideas get *why parked + measured reason*, never silent drops.
+
+---
+
+## The memory files
+
+RIPER-E's excavation habit needs somewhere to excavate. The convention is
+three plain markdown files at the project root — plain text, greppable,
+diffable, yours. No database, no tooling dependency: the files ARE the
+memory, and any agent (or human) that can read a repo can use them.
+
+### `DEAD_PATHS.md` — the negative-results ledger
+
+The most valuable file in the system. Every failed or killed experiment
+gets an entry: what was tried, what was measured, why it died or was
+parked. Entries are one to five lines, newest at the top:
+
+```markdown
+# Dead paths
+
+## 2026-12-14 — layer-24 features for xlsr probes
+Tried: linear probe on final-layer features. Measured: degenerate-smooth
+output, worse than layer-18 by 30%+. Died because: final layer is too
+task-specific. Do not retry unless the backbone changes.
+
+## 2026-11-02 — spectral centroid as voice gate
+Tried: centroid thresholding. Measured: 41% false accepts on keyboard
+noise. Parked because: beating it needs a second feature, which is a
+different experiment.
+```
+
+An entry without numbers is a rumor. An entry with numbers is a result
+your future self never has to pay for again.
+
+### `IDEAS.md` — the parked-ideas inbox
+
+Every hypothesis, half-formed lane, or "what if we" gets dropped here at
+the time it arises — tagged by provenance (user insight / agent proposal /
+measured offshoot), one to three lines each. Cheap to write, priceless to
+grep. When an idea gets promoted to an experiment, it leaves the inbox and
+the experiment's verdict lands in `DEAD_PATHS.md` (if it fails) or the
+project docs (if it lives).
+
+### `PROGRESS.md` (or your running plan doc) — the attribution ledger
+
+One line per verdict: date, experiment, path to artifacts, commit hash,
+verdict in a sentence. This is what makes parallel exploration legible a
+month later — which numbers belong to which question.
+
+---
+
+## Teaching your agents to keep the files
+
+The files only work if they are maintained *as the work happens*, and the
+maintainer should be the agent, not your memory. The mechanism is standing
+instructions — wherever your agent reads persistent project rules
+(`AGENTS.md`, `.cursorrules`, `.windsurfrules`, CLAUDE.md, or your tool's
+equivalent). A minimal working set:
+
+```markdown
+## Excavation-before-experiment
+
+Before proposing or launching any experiment, grep DEAD_PATHS.md and
+IDEAS.md for the experiment's keywords. Quote prior measured results
+BEFORE proposing. A new experiment must cite what changed since the
+prior verdict or it doesn't launch.
+
+## Banking at the time it arises
+
+- When an experiment fails or is parked: append the entry (with measured
+  numbers) to DEAD_PATHS.md immediately — don't wait for session end.
+- When an idea surfaces: drop it in IDEAS.md, tagged by provenance.
+- When a verdict lands: one line in PROGRESS.md — date, path, hash, verdict.
+```
+
+Then the division of labor, and it is worth stating to the agent
+explicitly:
+
+- **The agent proposes, the files dispose.** If the agent is excited about
+  an experiment the files already convicted, the files win. That is the
+  entire point — agents are persuasive and memoryless, so the memory lives
+  outside the agent.
+- **Entries are written for grep.** Keywords in plain words, one idea per
+  entry, no nesting deeper than two levels. The reader six months from now
+  is a search query, not a narrative.
+- **The human reviews, prunes, and corrects.** Agents will write optimistic
+  entries; the measured numbers are the audit. An entry whose numbers you
+  can't reproduce from the linked artifacts gets fixed or deleted.
+
+Scale honestly: a weekend script needs none of this; a months-long project
+will not survive without it. Adopt the files when you first catch yourself
+re-deriving something you already knew — that moment is the adoption
+signal, and it is always earlier than you think.
 
 ---
 
