@@ -6,6 +6,9 @@ This is my personal take on the RIPER concept, refined for use inside the **Devi
 
 It is inspired by the Karpathy / CLAUDE.md ecosystem, but it is **not** an official Karpathy document. Think of it as a maintainer-focused adaptation.
 
+[![The sky above the bench — tide, grove, and meteor weather, live](https://raw.githubusercontent.com/vailuc/ForgeOpenBench/main/docs/images/FOB-observatory-sky.png)](https://vailuc.github.io/ForgeOpenBench/)
+*[the observatory](https://vailuc.github.io/ForgeOpenBench/) — the sky above the bench: the tide, the grove, and the weather of attention, replayable since September*
+
 ---
 
 ## Why this exists
