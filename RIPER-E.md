@@ -18,8 +18,8 @@ Phases are checkpoints, not gates: cheap to pass, mandatory to pass
 
 State the question, not the task.
 
-- Task: "run the noise probe on the recordings."
-- Aim: "does the fan leave a recoverable fingerprint in the quiet windows?"
+- Task: "run the noise probe on the captures."
+- Aim: "does the fan leave a recoverable fingerprint in the supply rail's quiet windows?"
 
 If the aim can't be phrased as a question, it's engineering — use RIPER-12.
 
@@ -43,8 +43,8 @@ State ground truth if known. Labeled truth turns a probe into a calibration.
 ## E2 — PREDICT (say it before you measure)
 
 Write the expected signature *before* running: "if the fan is the source,
-expect a narrowband peak plus broadband floor elevation in the quiet
-windows." A prediction that fails is a result; a post-hoc story is not.
+expect a narrowband peak plus broadband floor elevation on the rail in the
+quiet windows." A prediction that fails is a result; a post-hoc story is not.
 
 Evidence-score the prior belief (the RIPER-12 star scale) so surprises are
 measurable: "★★☆☆☆ inferred" makes a ★★★★★ measurement legible as an
@@ -102,15 +102,25 @@ parked. Entries are one to five lines, newest at the top:
 ```markdown
 # Dead paths
 
-## 2026-12-14 — layer-24 features for xlsr probes
-Tried: linear probe on final-layer features. Measured: degenerate-smooth
-output, worse than layer-18 by 30%+. Died because: final layer is too
-task-specific. Do not retry unless the backbone changes.
+## 2026-11 — predictive auto-range descent
+Tried: pre-switching to a lower range when the trend slope predicted
+one. Measured: 300 ms of clipped readings on exactly the transients
+that mattered — the prediction lagged the edge it tried to predict.
+Died because: the information needed is inside the transient it is
+trying to anticipate. Do not retry without analog comparators.
 
-## 2026-11-02 — spectral centroid as voice gate
-Tried: centroid thresholding. Measured: 41% false accepts on keyboard
-noise. Parked because: beating it needs a second feature, which is a
+## 2026-10 — sub-sample trigger alignment by linear interpolation
+Tried: interpolating the trigger crossing between samples. Measured:
+jitter dropped 4x on clean sines but rose 2x on noisy edges — the
+interpolation hallucinated crossings inside the noise band. Parked
+because: beating it needs hysteresis-aware interpolation, which is a
 different experiment.
+
+## 2026-09 — strided decimation for zoomed-out rendering
+Tried: plain stride decimation of captures for fast redraw. Measured:
+a 40 kHz square aliased into a wandering 3 kHz ghost at 1:200 zoom —
+a waveform that does not exist. Died because: stride decimation lies;
+peak-preserving buckets cost the same cycles and tell the truth.
 ```
 
 An entry without numbers is a rumor. An entry with numbers is a result
