@@ -1,6 +1,6 @@
-# RIPER-12
+# RIPER-12 (+ RIPER-E)
 
-An adaptive defensive engineering workflow for long-lived software projects.
+An adaptive defensive engineering workflow for long-lived software projects — plus its lightweight exploration companion.
 
 This is my personal take on the RIPER concept, refined for use inside the **Devin-next IDE** and shaped by the failure modes I keep hitting on real projects: silent assumptions, scope creep, fake verification, and autonomous agents quietly drifting away from the plan.
 
@@ -55,11 +55,16 @@ If reality diverges from the plan mid-execution, stop immediately. No improvisat
 
 Prefer the standard library and what the project already has. Adding a new third-party package requires a hard stop and explicit permission.
 
+### 7. Exploration is not engineering — RIPER-E
+
+Half the damage agents do isn't in the building, it's in the *measuring*: re-running experiments whose verdicts are already filed, post-hoc storytelling instead of prediction, negative results silently dropped. RIPER-E is the lightweight companion protocol for discovery work — AIM, BANK CHECK, PREDICT, PROBE, VERDICT, BANK — where the artifact is knowledge rather than code. Six months of living with it: the single most valuable habit is **excavation before experiment** — a new experiment must cite what changed since the prior verdict or it doesn't launch.
+
 ---
 
 ## Files
 
-- [`RIPER-12.md`](RIPER-12.md) — the full workflow text.
+- [`RIPER-12.md`](RIPER-12.md) — the full engineering workflow text.
+- [`RIPER-E.md`](RIPER-E.md) — the exploration companion: same doctrine, tuned for hypothesis→measure→learn arcs.
 
 ---
 
