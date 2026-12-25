@@ -82,4 +82,4 @@ Note: these links are to community adaptations, not official Karpathy publicatio
 
 MIT. See [`LICENSE`](LICENSE).
 
-Copyright (c) 2026 Jacek Sobieski.
+Copyright (c) 2026 Lucas Vaillancourt – Tous droits réservés.
